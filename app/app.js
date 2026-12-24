@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "https://tecnologia.limavirtual.com.br",
   "https://onsitelimavirtual.github.io"
 ];
-const VERSION = "10.4.1";
+const VERSION = "10.4.2";
 const LIMITS = {
   textMin: 20,
   textMax: 20000,
@@ -107,6 +107,7 @@ function loadAvatarImage() {
   img.src = avatarData;
 }
 function syncTeacher() {
+  if (typeof populateVoices === "function" && el.voiceSelect) populateVoices();
   [el.avatarSymbol, el.stageSymbol, el.overlaySymbol].forEach(x => {
     x.textContent = symbol;
     x.classList.toggle("hidden", !!avatarData);
@@ -269,6 +270,19 @@ function show(i, overlay = false) {
 function availableVoices() {
   try { return speechSynthesis.getVoices() || []; } catch (e) { return []; }
 }
+function teacherGender() {
+  const name = (el.teacherName.value || "").toLowerCase();
+  if (/professora|marina|maria|ana|julia|júlia|fernanda|carla|paula|luciana/.test(name) ||
+      symbol.includes("👩")) return "female";
+  if (/professor|carlos|lucas|joão|joao|pedro|paulo|ricardo|felipe|bruno/.test(name) ||
+      symbol.includes("👨")) return "male";
+  return null;
+}
+function voiceGender(name) {
+  if (/francisca|luciana|camila|vitória|vitoria|joana|maria|fernanda|raquel|inês|ines|helena|google português|google portugues/.test(name)) return "female";
+  if (/antonio|antônio|felipe|daniel|ricardo|jorge|paulo|bruno|thiago|carlos/.test(name)) return "male";
+  return null;
+}
 function voiceScore(v) {
   const lang = (v.lang || "").toLowerCase().replace("_", "-");
   const name = (v.name || "").toLowerCase();
@@ -281,6 +295,9 @@ function voiceScore(v) {
   if (!v.localService) score -= 15;
   if (v.default) score -= 5;
   if (/compact|eloquence|espeak|robot/.test(name)) score += 50;
+  const wanted = teacherGender(), gender = voiceGender(name);
+  if (wanted && gender === wanted) score -= 30;
+  if (wanted && gender && gender !== wanted) score += 45;
   return score;
 }
 function populateVoices() {
@@ -618,7 +635,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
 
 function drawVideoFrame(sceneIndex, t) {
   const c = el.canvas, ctx = c.getContext("2d");
-  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.1", body: "Professor virtual" };
+  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.2", body: "Professor virtual" };
   const g = ctx.createLinearGradient(0, 0, c.width, c.height);
   g.addColorStop(0, "#0c2035");
   g.addColorStop(1, "#07101a");
@@ -782,7 +799,7 @@ async function generateVideo() {
     const blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
     if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
     lastVideoUrl = URL.createObjectURL(blob);
-    const fileName = "studio-videoaula-v10-4-1." + (isMp4 ? "mp4" : "webm");
+    const fileName = "studio-videoaula-v10-4-2." + (isMp4 ? "mp4" : "webm");
     el.videoPreview.src = lastVideoUrl;
     el.videoPreview.classList.remove("hidden");
     el.videoDownload.href = lastVideoUrl;

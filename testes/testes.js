@@ -13,8 +13,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function makeEl(id) {
   const classes = new Set();
-  return { id, children: [], style: {}, dataset: {}, value: "", textContent: "",
-    innerHTML: "", files: [], options: [], checked: false, disabled: false, attrs: {},
+  const el = { id, children: [], style: {}, dataset: {}, value: "", textContent: "",
+    files: [], options: [], checked: false, disabled: false, attrs: {},
     classList: { add: c => classes.add(c), remove: c => classes.delete(c),
       contains: c => classes.has(c), toggle: (c, f) => { f ? classes.add(c) : classes.delete(c); } },
     appendChild(c) { this.children.push(c); return c; },
@@ -27,6 +27,12 @@ function makeEl(id) {
       createLinearGradient: () => ({ addColorStop() {} }) },
       { get: (o, k) => k in o ? o[k] : (() => {}) }); },
     captureStream: null };
+  let inner = "";
+  Object.defineProperty(el, "innerHTML", {
+    get: () => inner,
+    set: v => { inner = v; if (v === "" || v.includes("<option")) el.children = []; }
+  });
+  return el;
 }
 
 function loadApp({ embed = false, storage = new Map() } = {}) {
@@ -48,7 +54,8 @@ function loadApp({ embed = false, storage = new Map() } = {}) {
     { name: "English Voice", lang: "en-US", voiceURI: "en", localService: true },
     { name: "Voz Portugal", lang: "pt-PT", voiceURI: "ptpt", localService: true },
     { name: "Voz Compact Robótica", lang: "pt-BR", voiceURI: "robot", localService: true },
-    { name: "Google português do Brasil", lang: "pt-BR", voiceURI: "ptbr", localService: false }];
+    { name: "Google português do Brasil", lang: "pt-BR", voiceURI: "ptbr", localService: false },
+    { name: "Microsoft Antonio Online (Natural)", lang: "pt-BR", voiceURI: "antonio", localService: false }];
   class FakeMediaRecorder {
     constructor(stream, opts) { this.mimeType = (opts && opts.mimeType) || "video/webm"; }
     static isTypeSupported(m) { return m.startsWith("video/mp4") || m.startsWith("audio/"); }
@@ -136,7 +143,7 @@ function testSdk() {
 
   const storage = new Map();
   const a = loadApp({ storage });
-  assert.strictEqual(a.reg.voiceSelect.children[0].value, "ptbr", "pt-BR primeiro");
+  assert.strictEqual(a.reg.voiceSelect.children[0].value, "antonio", "Carlos com voz masculina");
   a.reg.launch.onclick();
   assert.ok(a.reg.overlay.classList.contains("hidden"), "sem conteúdo não abre");
   assert.ok(a.reg.contentStatus.textContent.includes("pelo menos 20"), "aviso de conteúdo");
@@ -150,7 +157,7 @@ function testSdk() {
   assert.ok(a.reg.sceneIndicator.textContent.startsWith("Cena 1 de"), "indicador de cena");
   a.reg.speak.onclick();
   assert.ok(a.speeches[0].text.length <= 190, "fala fatiada");
-  assert.strictEqual(a.speeches[0].voice.voiceURI, "ptbr", "voz pt-BR");
+  assert.strictEqual(a.speeches[0].voice.voiceURI, "antonio", "voz masculina para o Carlos");
   let guard = 0;
   while (a.reg.pause.disabled === false && guard++ < 20) {
     const u = a.speeches[a.speeches.length - 1]; u.onend && u.onend();
@@ -173,6 +180,9 @@ function testSdk() {
   const b = loadApp({ storage });
   assert.strictEqual(b.reg.lessonTitle.value, "Fotossíntese", "restaurado ao reabrir");
 
+  b.reg.teacherName.value = "Professora Marina";
+  b.sandbox.syncTeacher();
+  assert.strictEqual(b.reg.voiceSelect.children[0].value, "ptbr", "Marina com voz feminina");
   // vídeo com voz importada na cena 1
   b.reg.sceneSeconds.value = "0.1";
   const audioRow = b.reg.board.children[0].children.find(c => c.className === "sceneAudio");

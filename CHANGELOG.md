@@ -1,5 +1,10 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.2 — 24/12/2026 (voz combina com o professor)
+- A voz automática agora combina com o professor: Carlos e Lucas recebem
+  voz masculina, Marina voz feminina, mantendo a preferência por vozes
+  naturais. Trocar de professor reordena as vozes.
+
 ## Domínio próprio — 24/12/2026
 - Studio no ar em https://video-studio.limavirtual.com.br/ (CNAME criado
   por Nailson); AVI passou a carregar o SDK e o app desse endereço.
