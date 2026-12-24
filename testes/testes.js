@@ -100,7 +100,7 @@ function loadApp({ embed = false, storage = new Map() } = {}) {
   URL.revokeObjectURL = () => {};
   vm.createContext(sandbox);
   vm.runInContext(appJs, sandbox);
-  return { reg, speeches, storage, blobs, sandbox, fireMessage: ev => msgHandler(ev) };
+  return { reg, speeches, storage, blobs, sandbox, presets, fireMessage: ev => msgHandler(ev) };
 }
 
 function testSdk() {
@@ -180,9 +180,13 @@ function testSdk() {
   const b = loadApp({ storage });
   assert.strictEqual(b.reg.lessonTitle.value, "Fotossíntese", "restaurado ao reabrir");
 
-  b.reg.teacherName.value = "Professora Marina";
-  b.sandbox.syncTeacher();
+  b.reg.voiceSelect.value = "antonio";
+  b.presets[1].onclick();
+  assert.strictEqual(b.reg.teacherName.value, "Professora Marina");
+  assert.strictEqual(b.reg.voiceSelect.value, "", "trocar professor volta à voz automática");
   assert.strictEqual(b.reg.voiceSelect.children[0].value, "ptbr", "Marina com voz feminina");
+  b.presets[0].onclick();
+  assert.strictEqual(b.reg.voiceSelect.children[0].value, "antonio", "Carlos volta à voz masculina");
   // vídeo com voz importada na cena 1
   b.reg.sceneSeconds.value = "0.1";
   const audioRow = b.reg.board.children[0].children.find(c => c.className === "sceneAudio");

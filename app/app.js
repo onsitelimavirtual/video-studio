@@ -459,6 +459,9 @@ el.presets.forEach(p => p.onclick = () => {
   el.teacherMode.value = p.dataset.mode;
   symbol = p.dataset.symbol;
   avatarData = "";
+  selectedVoiceURI = "";
+  el.voiceSelect.value = "";
+  if (el.overlayVoice) el.overlayVoice.value = "";
   loadAvatarImage();
   syncTeacher();
   syncPresets();
@@ -954,7 +957,14 @@ function applyProject(data) {
   if (typeof data.copyright === "string") el.copyrightText.value = data.copyright.slice(0, 80);
   if (typeof data.rate === "number") applyRate(data.rate);
   selectedVoiceURI = typeof data.voiceURI === "string" ? data.voiceURI : "";
+  const savedVoice = availableVoices().find(v => v.voiceURI === selectedVoiceURI);
+  const wanted = teacherGender();
+  if (savedVoice && wanted && voiceGender((savedVoice.name || "").toLowerCase()) &&
+      voiceGender((savedVoice.name || "").toLowerCase()) !== wanted) {
+    selectedVoiceURI = "";
+  }
   el.voiceSelect.value = selectedVoiceURI;
+  if (el.overlayVoice) el.overlayVoice.value = selectedVoiceURI;
   el.auto.checked = data.autoAdvance !== false;
   if (["4", "6", "8"].includes(String(data.sceneSeconds))) el.sceneSeconds.value = String(data.sceneSeconds);
   scenes = Array.isArray(data.scenes)

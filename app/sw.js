@@ -1,5 +1,5 @@
 /* Studio VideoAula V10.4 — cache offline do Studio (rede primeiro). */
-const CACHE = "studio-videoaula-v10-4-2";
+const CACHE = "studio-videoaula-v10-4-2b";
 const SHELL = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "../favicon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
