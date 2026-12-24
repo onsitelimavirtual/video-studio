@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "https://tecnologia.limavirtual.com.br",
   "https://onsitelimavirtual.github.io"
 ];
-const VERSION = "10.4.3";
+const VERSION = "10.4.4";
 const LIMITS = {
   textMin: 20,
   textMax: 20000,
@@ -658,7 +658,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
 
 function drawVideoFrame(sceneIndex, t) {
   const c = el.canvas, ctx = c.getContext("2d");
-  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.3", body: "Professor virtual" };
+  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.4", body: "Professor virtual" };
   const g = ctx.createLinearGradient(0, 0, c.width, c.height);
   g.addColorStop(0, "#0c2035");
   g.addColorStop(1, "#07101a");

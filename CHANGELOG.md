@@ -1,5 +1,13 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.4 — 24/12/2026 (contador de acessos próprio)
+- Contador de acessos agregado no Supabase da Lima Virtual, exibido no
+  rodapé da apresentação e do Studio: sem terceiros, sem IP, sem cookie
+  de rastreamento, no máximo 1 por sessão do navegador.
+- Nunca conta nem exibe em modo embed (iframe no AVI + EDI).
+- Falha em silêncio enquanto o SQL do contador não for executado.
+- CSP do app libera conexão só com o Supabase do contador.
+
 ## V10.4.3 — 24/12/2026 (perfis de voz por professor)
 - Cada professor ganhou um perfil de voz próprio sobre a voz do aparelho:
   Carlos tom grave, Lucas tom médio e Marina tom suave (tom e ritmo).

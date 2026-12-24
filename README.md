@@ -1,4 +1,4 @@
-# Studio VideoAula V10.4.3 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
+# Studio VideoAula V10.4.4 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
 
 Endereço oficial: https://video-studio.limavirtual.com.br/
 
@@ -7,12 +7,16 @@ Endereço oficial: https://video-studio.limavirtual.com.br/
 Professor virtual que roda 100% no navegador: storyboard editável, narração
 pela voz do aparelho, aula interativa e geração de vídeo com a voz gravada
 ou importada por cena (MP4 quando o navegador suporta, senão WebM).
-Sem backend, sem banco de dados e sem chamadas de rede próprias.
+Sem backend próprio para a aula; a única chamada de rede é o contador
+de acessos agregado (Supabase da Lima Virtual, sem IP nem cookie de
+rastreamento, 1 por sessão, nunca em embed), que falha em silêncio se
+a tabela/funções ainda não existirem.
 
 ## Estrutura do pacote
 
 ```
 ├── index.html          Página de apresentação
+├── contador.js         Contador de acessos próprio (agregado)
 ├── app/
 │   ├── index.html      Studio completo (também é a página do iframe)
 │   ├── app.js          Lógica do Studio
