@@ -158,6 +158,8 @@ function testSdk() {
   a.reg.speak.onclick();
   assert.ok(a.speeches[0].text.length <= 190, "fala fatiada");
   assert.strictEqual(a.speeches[0].voice.voiceURI, "antonio", "voz masculina para o Carlos");
+  assert.ok(a.speeches[0].pitch < 0.85, "perfil grave do Carlos");
+  assert.ok(a.reg.voiceStatus.textContent.includes("perfil Carlos"), "status mostra perfil");
   let guard = 0;
   while (a.reg.pause.disabled === false && guard++ < 20) {
     const u = a.speeches[a.speeches.length - 1]; u.onend && u.onend();

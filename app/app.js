@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "https://tecnologia.limavirtual.com.br",
   "https://onsitelimavirtual.github.io"
 ];
-const VERSION = "10.4.2";
+const VERSION = "10.4.3";
 const LIMITS = {
   textMin: 20,
   textMax: 20000,
@@ -56,7 +56,7 @@ const el = {
   overlayResume: $("#overlayResume"), overlayRepeat: $("#overlayRepeat"),
   overlayStop: $("#overlayStop"), closeOverlay: $("#closeOverlay"),
   embedWaiting: $("#embedWaiting"),
-  voiceSelect: $("#voiceSelect"), overlayVoice: $("#overlayVoice"), testVoice: $("#testVoice"),
+  voiceSelect: $("#voiceSelect"), overlayVoice: $("#overlayVoice"), voiceStatus: $("#voiceStatus"), testVoice: $("#testVoice"),
   saveProject: $("#saveProject"), exportProject: $("#exportProject"),
   importProject: $("#importProject"), importFile: $("#importFile"),
   clearProject: $("#clearProject"), projectStatus: $("#projectStatus"),
@@ -324,6 +324,24 @@ function populateVoices() {
     el.voiceSelect.value = currentValue;
     if (el.overlayVoice) el.overlayVoice.value = currentValue;
   }
+  updateVoiceStatus();
+}
+function voiceProfile() {
+  const name = (el.teacherName.value || "").toLowerCase();
+  if (name.includes("carlos")) return { label: "Carlos · tom grave", pitch: 0.78, rate: 0.95 };
+  if (name.includes("lucas")) return { label: "Lucas · tom médio", pitch: 0.9, rate: 1.02 };
+  if (name.includes("marina")) return { label: "Marina · tom suave", pitch: 1.08, rate: 0.98 };
+  const gender = teacherGender();
+  if (gender === "male") return { label: "Professor · tom grave", pitch: 0.82, rate: 0.97 };
+  if (gender === "female") return { label: "Professora · tom suave", pitch: 1.06, rate: 0.98 };
+  return { label: "Professor virtual", pitch: 1, rate: 1 };
+}
+function updateVoiceStatus() {
+  if (!el.voiceStatus) return;
+  const voice = pickVoice();
+  el.voiceStatus.textContent = voice
+    ? "Voz em uso: " + voice.name + " (" + voice.lang + ") · perfil " + voiceProfile().label + "."
+    : "Nenhuma voz encontrada neste aparelho/navegador.";
 }
 function pickVoice() {
   const voices = availableVoices();
@@ -384,7 +402,9 @@ function speakChunks(chunks, index, runId, overlay, onDone) {
   if (index >= chunks.length) { onDone(); return; }
   const u = new SpeechSynthesisUtterance(chunks[index]);
   u.lang = "pt-BR";
-  u.rate = currentRate();
+  const profile = voiceProfile();
+  u.rate = Math.min(LIMITS.rateMax, Math.max(LIMITS.rateMin, currentRate() * profile.rate));
+  u.pitch = profile.pitch;
   const voice = pickVoice();
   if (voice) u.voice = voice;
   u.onend = () => speakChunks(chunks, index + 1, runId, overlay, onDone);
@@ -638,7 +658,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
 
 function drawVideoFrame(sceneIndex, t) {
   const c = el.canvas, ctx = c.getContext("2d");
-  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.2", body: "Professor virtual" };
+  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.3", body: "Professor virtual" };
   const g = ctx.createLinearGradient(0, 0, c.width, c.height);
   g.addColorStop(0, "#0c2035");
   g.addColorStop(1, "#07101a");
@@ -802,7 +822,7 @@ async function generateVideo() {
     const blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
     if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
     lastVideoUrl = URL.createObjectURL(blob);
-    const fileName = "studio-videoaula-v10-4-2." + (isMp4 ? "mp4" : "webm");
+    const fileName = "studio-videoaula-v10-4-3." + (isMp4 ? "mp4" : "webm");
     el.videoPreview.src = lastVideoUrl;
     el.videoPreview.classList.remove("hidden");
     el.videoDownload.href = lastVideoUrl;

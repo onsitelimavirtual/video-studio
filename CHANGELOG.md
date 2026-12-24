@@ -1,5 +1,11 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.3 — 24/12/2026 (perfis de voz por professor)
+- Cada professor ganhou um perfil de voz próprio sobre a voz do aparelho:
+  Carlos tom grave, Lucas tom médio e Marina tom suave (tom e ritmo).
+  Vozes realmente distintas por professor exigiriam TTS em servidor.
+- A tela mostra qual voz está em uso e o perfil aplicado.
+
 ## V10.4.2 — 24/12/2026 (voz combina com o professor)
 - A voz automática agora combina com o professor: Carlos e Lucas recebem
   voz masculina, Marina voz feminina, mantendo a preferência por vozes
