@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Studio VideoAula — contador de acessos próprio (V10.4.5).
+ * Studio VideoAula — contador de acessos próprio (V10.4.6).
  * Total agregado no Supabase da Lima Virtual, sem terceiros, sem IP e
  * sem cookie de rastreamento: no máximo 1 contagem por sessão do
  * navegador (sessionStorage). Nunca conta nem exibe em modo embed

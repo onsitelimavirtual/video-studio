@@ -1,5 +1,9 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.6 — 24/12/2026 (projetos autorais)
+
+- Terceiro atalho no bloco “Conheça outros projetos autorais”: Segurança de TI — E-book PowerShell.
+
 ## V10.4.5 — 24/12/2026 (projetos autorais)
 
 - Bloco discreto “Conheça outros projetos autorais” no rodapé da apresentação, com atalhos para o AVI + EDI e o Passe para o Concurso.

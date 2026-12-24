@@ -1,4 +1,4 @@
-# Studio VideoAula V10.4.5 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
+# Studio VideoAula V10.4.6 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
 
 Endereço oficial: https://video-studio.limavirtual.com.br/
 
