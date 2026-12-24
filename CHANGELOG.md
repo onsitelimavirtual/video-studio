@@ -1,5 +1,9 @@
 # Histórico de versões — Studio VideoAula
 
+## Domínio próprio — 24/12/2026
+- Studio no ar em https://video-studio.limavirtual.com.br/ (CNAME criado
+  por Nailson); AVI passou a carregar o SDK e o app desse endereço.
+
 ## V10.4.1 — 23/12/2026 (voz menos robótica)
 - A voz automática agora prefere vozes naturais (Google, Microsoft
   Francisca/Antônio, Luciana e vozes online) em vez da primeira pt-BR da

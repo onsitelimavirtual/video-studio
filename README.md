@@ -1,4 +1,6 @@
-# Studio VideoAula V10.4 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
+# Studio VideoAula V10.4.1 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
+
+Endereço oficial: https://video-studio.limavirtual.com.br/
 
 © Nailson Rodrigues de Lima
 
