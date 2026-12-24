@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Studio VideoAula V10.3 — Lotes 1 (segurança), 2 (voz e experiência) e 3 (vídeo com voz)
+ * Studio VideoAula V10.4 — Lotes 1 (segurança), 2 (voz), 3 (vídeo com voz) e 4 (produto)
  * © Nailson Rodrigues de Lima
  *
  * ALLOWED_ORIGINS: domínios autorizados a incorporar o professor virtual
@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "https://tecnologia.limavirtual.com.br",
   "https://onsitelimavirtual.github.io"
 ];
-const VERSION = "10.3.0";
+const VERSION = "10.4.0";
 const LIMITS = {
   textMin: 20,
   textMax: 20000,
@@ -590,7 +590,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
 
 function drawVideoFrame(sceneIndex, t) {
   const c = el.canvas, ctx = c.getContext("2d");
-  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.3", body: "Professor virtual" };
+  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4", body: "Professor virtual" };
   const g = ctx.createLinearGradient(0, 0, c.width, c.height);
   g.addColorStop(0, "#0c2035");
   g.addColorStop(1, "#07101a");
@@ -754,7 +754,7 @@ async function generateVideo() {
     const blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
     if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
     lastVideoUrl = URL.createObjectURL(blob);
-    const fileName = "studio-videoaula-v10-3." + (isMp4 ? "mp4" : "webm");
+    const fileName = "studio-videoaula-v10-4." + (isMp4 ? "mp4" : "webm");
     el.videoPreview.src = lastVideoUrl;
     el.videoPreview.classList.remove("hidden");
     el.videoDownload.href = lastVideoUrl;
@@ -1012,6 +1012,9 @@ el.copy.onclick = async () => {
 
 syncTeacher();
 syncPresets();
+if (persistenceEnabled && "serviceWorker" in navigator && window.location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => { /* offline é opcional */ });
+}
 updatePlaybackUI();
 restoreProject();
 drawVideoFrame(current, 0);

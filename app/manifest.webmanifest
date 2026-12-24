@@ -1,0 +1,14 @@
+{
+  "name": "Studio VideoAula",
+  "short_name": "VideoAula",
+  "description": "Professor virtual que apresenta a sua aula e gera o vídeo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07101a",
+  "theme_color": "#07101a",
+  "icons": [
+    { "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,5 +1,5 @@
 /*
- * Studio VideoAula — SDK de incorporação V10.3
+ * Studio VideoAula — SDK de incorporação V10.4
  * © Nailson Rodrigues de Lima
  *
  * Uso:
@@ -23,7 +23,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "10.3.0";
+  var VERSION = "10.4.0";
   var LIMITS = { text: 20000, title: 120, teacherName: 60 };
   var READY_TIMEOUT_MS = 10000;
 

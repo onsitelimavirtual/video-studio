@@ -1,0 +1,30 @@
+# Histórico de versões — Studio VideoAula
+
+## V10.4 — 23/12/2026 (Lote 4: produto, testes e termos)
+- Página de apresentação na raiz, Termos de Uso e Política de Privacidade.
+- Testes automatizados sem dependências (`node testes/testes.js`) e matriz de
+  navegadores/aparelhos para o teste manual.
+- Favicon, manifesto instalável e funcionamento offline do Studio
+  (rede primeiro, cache como reserva).
+- Descrição e prévia social (Open Graph), licença e este histórico.
+
+## V10.3 — 23/12/2026 (Lote 3: vídeo com voz)
+- Voz gravada pelo microfone ou importada por cena, mixada no vídeo.
+- MP4 quando o navegador suporta (senão WebM), foto do professor no vídeo,
+  progresso com tempo restante, prévia e download persistente.
+- Copyright do vídeo configurável. Publicado em
+  onsitelimavirtual.github.io/video-studio (domínio próprio depois).
+
+## V10.2 — 23/12/2026 (Lote 2: voz e experiência)
+- Seletor de voz com preferência pt-BR, narração em trechos sem corte,
+  estado de reprodução sincronizado e indicador de cena.
+- Acessibilidade (teclado, foco, reduzir movimento) e projeto salvo no
+  aparelho com exportar/importar JSON.
+
+## V10.1 — 23/12/2026 (Lote 1: segurança e integração)
+- postMessage com origem exata e domínios autorizados, handshake sem
+  duplicar, embed real, autoplay respeitado, validação e limites, CSP.
+
+## V10.0 — versão recebida para auditoria
+- Professor virtual, storyboard por recorte de frases, narração do
+  navegador, vídeo WebM mudo e SDK de incorporação.

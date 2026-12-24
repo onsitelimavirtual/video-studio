@@ -1,4 +1,4 @@
-# Studio VideoAula V10.3 — Lotes 1 (segurança), 2 (voz e experiência) e 3 (vídeo com voz)
+# Studio VideoAula V10.4 — Lotes 1 a 4 (segurança, voz, vídeo com voz e produto)
 
 © Nailson Rodrigues de Lima
 
@@ -10,14 +10,19 @@ Sem backend, sem banco de dados e sem chamadas de rede próprias.
 ## Estrutura do pacote
 
 ```
-studio-videoaula/
+├── index.html          Página de apresentação
 ├── app/
 │   ├── index.html      Studio completo (também é a página do iframe)
-│   └── app.js          Lógica do Studio (antes era script inline)
+│   ├── app.js          Lógica do Studio
+│   ├── sw.js           Cache offline (rede primeiro)
+│   └── manifest.webmanifest
 ├── sdk/
 │   └── studio-videoaula.js   SDK para incorporar em outro site
-└── exemplo/
-    └── integracao.html Exemplo funcionando de incorporação
+├── exemplo/
+│   └── integracao.html Exemplo funcionando de incorporação
+├── docs/               Termos, privacidade e matriz de testes
+├── testes/testes.js    Testes automatizados (node testes/testes.js)
+├── CHANGELOG.md · LICENCA.md · favicon.svg
 ```
 
 ## Como publicar
@@ -156,5 +161,8 @@ permissão de microfone.
 
 - **Voz automática no vídeo:** só com TTS em servidor (custo por uso,
   backend e quota) — decisão comercial futura.
+- **Cobrança/planos:** o posicionamento atual é gratuito e experimental,
+  como o AVI + EDI; cobrar exige contas, quota, dados fiscais e revisão
+  jurídica dos termos.
 - **Lote 4:** testes automatizados, termos/privacidade e página de
   apresentação para piloto.
