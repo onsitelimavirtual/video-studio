@@ -1,5 +1,12 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.1 — 23/12/2026 (voz menos robótica)
+- A voz automática agora prefere vozes naturais (Google, Microsoft
+  Francisca/Antônio, Luciana e vozes online) em vez da primeira pt-BR da
+  lista, e evita vozes compactas/robóticas.
+- Seletor de voz também dentro da apresentação incorporada, para o aluno
+  trocar a voz sem sair da aula.
+
 ## V10.4 — 23/12/2026 (Lote 4: produto, testes e termos)
 - Página de apresentação na raiz, Termos de Uso e Política de Privacidade.
 - Testes automatizados sem dependências (`node testes/testes.js`) e matriz de

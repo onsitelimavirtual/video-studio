@@ -47,7 +47,8 @@ function loadApp({ embed = false, storage = new Map() } = {}) {
   const voices = [
     { name: "English Voice", lang: "en-US", voiceURI: "en", localService: true },
     { name: "Voz Portugal", lang: "pt-PT", voiceURI: "ptpt", localService: true },
-    { name: "Maria Brasil", lang: "pt-BR", voiceURI: "ptbr", localService: false }];
+    { name: "Voz Compact Robótica", lang: "pt-BR", voiceURI: "robot", localService: true },
+    { name: "Google português do Brasil", lang: "pt-BR", voiceURI: "ptbr", localService: false }];
   class FakeMediaRecorder {
     constructor(stream, opts) { this.mimeType = (opts && opts.mimeType) || "video/webm"; }
     static isTypeSupported(m) { return m.startsWith("video/mp4") || m.startsWith("audio/"); }

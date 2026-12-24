@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "https://tecnologia.limavirtual.com.br",
   "https://onsitelimavirtual.github.io"
 ];
-const VERSION = "10.4.0";
+const VERSION = "10.4.1";
 const LIMITS = {
   textMin: 20,
   textMax: 20000,
@@ -56,7 +56,7 @@ const el = {
   overlayResume: $("#overlayResume"), overlayRepeat: $("#overlayRepeat"),
   overlayStop: $("#overlayStop"), closeOverlay: $("#closeOverlay"),
   embedWaiting: $("#embedWaiting"),
-  voiceSelect: $("#voiceSelect"), testVoice: $("#testVoice"),
+  voiceSelect: $("#voiceSelect"), overlayVoice: $("#overlayVoice"), testVoice: $("#testVoice"),
   saveProject: $("#saveProject"), exportProject: $("#exportProject"),
   importProject: $("#importProject"), importFile: $("#importFile"),
   clearProject: $("#clearProject"), projectStatus: $("#projectStatus"),
@@ -271,22 +271,41 @@ function availableVoices() {
 }
 function voiceScore(v) {
   const lang = (v.lang || "").toLowerCase().replace("_", "-");
-  if (lang === "pt-br") return 0;
-  if (lang.startsWith("pt")) return 1;
-  return 2;
+  const name = (v.name || "").toLowerCase();
+  let score = lang === "pt-br" ? 0 : lang.startsWith("pt") ? 100 : 200;
+  if (/natural|neural|premium|enhanced|wavenet/.test(name)) score -= 45;
+  if (/francisca|antonio|antônio/.test(name)) score -= 40;
+  if (name.includes("google")) score -= 35;
+  if (/luciana|camila|vitória|vitoria|felipe|joana/.test(name)) score -= 25;
+  if (name.includes("microsoft")) score -= 15;
+  if (!v.localService) score -= 15;
+  if (v.default) score -= 5;
+  if (/compact|eloquence|espeak|robot/.test(name)) score += 50;
+  return score;
 }
 function populateVoices() {
   const voices = availableVoices().slice().sort((a, b) => voiceScore(a) - voiceScore(b));
   const currentValue = el.voiceSelect.value || selectedVoiceURI;
   el.voiceSelect.innerHTML = '<option value="">Automática (melhor voz em português)</option>';
+  if (el.overlayVoice) {
+    el.overlayVoice.innerHTML = '<option value="">Automática (melhor voz em português)</option>';
+  }
   voices.forEach(v => {
+    const label = v.name + " (" + v.lang + ")" + (v.localService ? "" : " • online");
     const o = document.createElement("option");
     o.value = v.voiceURI;
-    o.textContent = v.name + " (" + v.lang + ")" + (v.localService ? "" : " • online");
+    o.textContent = label;
     el.voiceSelect.appendChild(o);
+    if (el.overlayVoice) {
+      const o2 = document.createElement("option");
+      o2.value = v.voiceURI;
+      o2.textContent = label;
+      el.overlayVoice.appendChild(o2);
+    }
   });
   if (currentValue && voices.some(v => v.voiceURI === currentValue)) {
     el.voiceSelect.value = currentValue;
+    if (el.overlayVoice) el.overlayVoice.value = currentValue;
   }
 }
 function pickVoice() {
@@ -452,7 +471,16 @@ el.photo.onchange = () => {
 el.teacherName.oninput = () => { syncTeacher(); syncPresets(); scheduleSave(); };
 el.teacherMode.onchange = () => { syncTeacher(); syncPresets(); scheduleSave(); };
 el.rate.onchange = () => { rateOverride = null; scheduleSave(); };
-el.voiceSelect.onchange = () => { selectedVoiceURI = el.voiceSelect.value; scheduleSave(); };
+el.voiceSelect.onchange = () => {
+  selectedVoiceURI = el.voiceSelect.value;
+  if (el.overlayVoice) el.overlayVoice.value = selectedVoiceURI;
+  scheduleSave();
+};
+if (el.overlayVoice) el.overlayVoice.onchange = () => {
+  selectedVoiceURI = el.overlayVoice.value;
+  el.voiceSelect.value = selectedVoiceURI;
+  scheduleSave();
+};
 el.testVoice.onclick = testVoice;
 if ("speechSynthesis" in window) {
   populateVoices();
@@ -590,7 +618,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
 
 function drawVideoFrame(sceneIndex, t) {
   const c = el.canvas, ctx = c.getContext("2d");
-  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4", body: "Professor virtual" };
+  const s = scenes[sceneIndex] || { title: "Studio VideoAula V10.4.1", body: "Professor virtual" };
   const g = ctx.createLinearGradient(0, 0, c.width, c.height);
   g.addColorStop(0, "#0c2035");
   g.addColorStop(1, "#07101a");
@@ -754,7 +782,7 @@ async function generateVideo() {
     const blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
     if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
     lastVideoUrl = URL.createObjectURL(blob);
-    const fileName = "studio-videoaula-v10-4." + (isMp4 ? "mp4" : "webm");
+    const fileName = "studio-videoaula-v10-4-1." + (isMp4 ? "mp4" : "webm");
     el.videoPreview.src = lastVideoUrl;
     el.videoPreview.classList.remove("hidden");
     el.videoDownload.href = lastVideoUrl;
