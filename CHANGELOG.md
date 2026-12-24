@@ -1,5 +1,9 @@
 # Histórico de versões — Studio VideoAula
 
+## V10.4.5 — 24/12/2026 (projetos autorais)
+
+- Bloco discreto “Conheça outros projetos autorais” no rodapé da apresentação, com atalhos para o AVI + EDI e o Passe para o Concurso.
+
 ## V10.4.4 — 24/12/2026 (contador de acessos próprio)
 - Contador de acessos agregado no Supabase da Lima Virtual, exibido no
   rodapé da apresentação e do Studio: sem terceiros, sem IP, sem cookie
